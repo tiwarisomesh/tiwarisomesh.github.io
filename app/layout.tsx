@@ -9,22 +9,24 @@ import { Navbar } from "@/components/navbar/navbar";
 import { Footer } from "@/components/footer/footer";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name}'s Website`,
+    default: siteConfig.title,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  authors: [{ name: siteConfig.author }],
+  authors: [{ name: siteConfig.author, url: siteConfig.url }],
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: siteConfig.name,
-    title: `${siteConfig.name}'s Website`,
-    description: siteConfig.description,
+    images: "/profile.jpg",
   },
-  robots: {
-    index: true,
-    follow: true,
+  twitter: {
+    card: "summary",
+  },
+  verification: {
+    google: siteConfig.googleVerification || undefined,
   },
   icons: {
     icon: "/favicon.ico",

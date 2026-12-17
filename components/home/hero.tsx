@@ -2,9 +2,8 @@
 
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { Chip, Link } from "@heroui/react";
-import { FaAtom, FaEnvelope, FaFilePdf, FaGithub, FaLinkedin } from "react-icons/fa";
-import { FaDiagramProject } from "react-icons/fa6";
+import { Link } from "@heroui/react";
+import { FaEnvelope, FaFilePdf, FaGithub, FaLinkedin } from "react-icons/fa";
 
 const social = [
   { label: "GitHub", href: "https://github.com/tiwarisomesh", Icon: FaGithub },
@@ -27,24 +26,13 @@ export function Hero({ children }: { children?: ReactNode }) {
           className="size-36 rounded-full object-cover ring-2 ring-accent ring-offset-4 ring-offset-background"
         />
         <h1 className="text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Somesh Tiwari</h1>
-        <div className="flex flex-wrap justify-center gap-2 font-sans">
-          <Chip color="accent" variant="soft" size="md">
-            <FaAtom />
-            HEP
-          </Chip>
-          <Chip color="success" variant="soft" size="md">
-            <FaDiagramProject />
-            <Chip.Label>ML</Chip.Label>
-          </Chip>
-        </div>
 
         <p className="font-sans text-sm text-muted">BS-MS, IISER Mohali</p>
 
         <div className="max-w-prose space-y-2">
           <p>
-            I am interested in high enery physics and machine learning. I am currently pursuing my undergraduate studies at the Indian Institute of Science Education and Research (IISER) Mohali.
+            I am interested in high energy physics and machine learning. I am currently pursuing my undergraduate studies at the Indian Institute of Science Education and Research (IISER) Mohali.
           </p>
-          <p className="font-medium text-foreground text-muted">Website is currently under construction</p>
         </div>
         <div className="mt-2 flex flex-wrap items-center justify-center gap-2 font-sans">
           <Link

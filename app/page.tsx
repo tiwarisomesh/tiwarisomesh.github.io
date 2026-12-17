@@ -1,18 +1,41 @@
+import type { Metadata } from "next";
 import type { ComponentProps } from "react";
 import { DefList } from "@/components/about/DefList";
 import { EntryCard, EntryList } from "@/components/entry-card";
 import { Hero } from "@/components/home/hero";
 import { MathBackdrop } from "@/components/home/event-backdrop";
 import { Section } from "@/components/page-shell";
+import { siteConfig } from "@/config/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    image: `${siteConfig.url}/profile.jpg`,
+    description: siteConfig.description,
+    affiliation: {
+      "@type": "CollegeOrUniversity",
+      name: "Indian Institute of Science Education and Research Mohali",
+    },
+    knowsAbout: ["High energy physics", "Machine learning"],
+    sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
+  },
+};
 
 type Work = Omit<ComponentProps<typeof EntryCard>, "children"> & { body: string };
 
 const work: Work[] = [
   {
-    title: "Machine learning for anomaly detection",
+    title: "JetGraph AD - Anomaly Detection using Autoencoders and Graph Neural Networks",
     status: "active",
+    github: "https://github.com/tiwarisomesh/jetgraph-ad",
     tags: ["Unsupervised learning", "Beyond the Standard Model"],
-    body: "Unsupervised architectures for finding rare beyond-Standard-Model event signatures. Writeup and code coming soon.",
+    body: "Unsupervised architectures for finding rare beyond-Standard-Model event signatures. Writeup coming soon.",
   },
   {
     title: "Mixture of Experts Graph Transformer for Tau Identification",
@@ -25,6 +48,11 @@ const work: Work[] = [
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+      />
+
       <Hero>
         <MathBackdrop />
       </Hero>

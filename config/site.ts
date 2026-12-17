@@ -1,9 +1,11 @@
 export const siteConfig = {
   name: "Somesh Tiwari",
+  title: "Somesh Tiwari | Physics and ML",
   description:
-    "Personal website of Somesh Tiwari.",
+    "Hello. I am BS-MS student at IISER Mohali working on machine learning for high energy physics.",
   url: "https://tiwarisomesh.github.io",
   author: "Somesh Tiwari",
+  googleVerification: "",
   navItems: [
     {
       label: "Home",
