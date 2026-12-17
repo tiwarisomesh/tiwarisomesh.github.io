@@ -5,7 +5,7 @@ export const siteConfig = {
     "Hello. I am BS-MS student at IISER Mohali working on machine learning for high energy physics.",
   url: "https://tiwarisomesh.github.io",
   author: "Somesh Tiwari",
-  googleVerification: "",
+  googleVerification: "KUFbhJCD-GNSnxdg8nYdT2KzetbUb3HBxvnySivXsus",
   navItems: [
     {
       label: "Home",
